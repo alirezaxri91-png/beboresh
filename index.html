@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کوتاه‌کننده لینک مثل b2n.ir</title>
+
+<style>
+    body {
+        font-family: sans-serif;
+        background: #222;
+        color: #fff;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .box {
+        background: #333;
+        padding: 25px;
+        border-radius: 18px;
+        width: 90%;
+        max-width: 420px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.4);
+        text-align: center;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        margin-top: 10px;
+        background: #444;
+        color: #fff;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 15px;
+        border: none;
+        border-radius: 10px;
+        background: #00e676;
+        color: #000;
+        font-size: 18px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    #result {
+        margin-top: 20px;
+        background: #111;
+        padding: 10px;
+        border-radius: 10px;
+        display: none;
+        word-break: break-all;
+    }
+
+    a { color: #00e676; }
+</style>
+</head>
+
+<body>
+
+<div class="box" id="mainBox">
+    <h2>کوتاه‌کننده لینک ✂️</h2>
+
+    <input type="text" id="inputUrl" placeholder="لینکت رو وارد کن...">
+    <button onclick="shorten()">کوتاه کن</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+// چک ریدایرکت مثل b2n.ir → مسیر مثل: site.com/abcd
+window.onload = () => {
+    let path = location.pathname.replace("/", "").trim();
+
+    // اگر صفحه اصلی بود (بدون مسیر) → فرم نمایش داده شود
+    if (path === "" || path === "index.html") return;
+
+    // اگر مسیر وجود دارد → چک لینک ذخیره شده
+    let url = localStorage.getItem(path);
+
+    if (url) {
+        window.location.href = url;
+    } else {
+        document.body.innerHTML =
+            "<h2 style='color:white;text-align:center;margin-top:50px'>لینک معتبر نیست!</h2>";
+    }
+};
+
+// عملیات کوتاه‌سازی لینک
+function shorten() {
+    let url = document.getElementById("inputUrl").value.trim();
+
+    if (url === "") {
+        alert("علیرضا اول لینک بده 😎🔥");
+        return;
+    }
+
+    if (!url.startsWith("http://") && !url.startsWith("https://")) {
+        url = "https://" + url;
+    }
+
+    // کد خیلی کوتاه مثل b2n
+    let code = Math.random().toString(36).substring(2, 6);
+
+    // ذخیره لینک
+    localStorage.setItem(code, url);
+
+    // لینک نهایی کاملاً مثل b2n
+    let shortUrl = location.origin + "/" + code;
+
+    let result = document.getElementById("result");
+    result.style.display = "block";
+    result.innerHTML = `لینک کوتاه‌شده:<br><a href="${shortUrl}" target="_blank">${shortUrl}</a>`;
+}
+</script>
+
+</body>
+</html>
