@@ -3,104 +3,135 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>کوتاه‌کننده لینک مثل b2n.ir</title>
+<title>کوتاه‌کننده لینک</title>
 
 <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap');
+
     body {
-        font-family: sans-serif;
-        background: #222;
-        color: #fff;
-        margin: 0;
-        padding: 0;
+        font-family: 'Vazirmatn', sans-serif;
+        background: linear-gradient(135deg, #1f1c2c, #928dab);
+        color: white;
         display: flex;
         justify-content: center;
         align-items: center;
         height: 100vh;
+        margin: 0;
+        overflow: hidden;
+    }
+
+    body::before {
+        content: '';
+        position: absolute;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle at center, rgba(255,255,255,0.05), transparent 70%);
+        animation: rotate 30s linear infinite;
+        z-index: 0;
+    }
+
+    @keyframes rotate {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
     }
 
     .box {
-        background: #333;
-        padding: 25px;
-        border-radius: 18px;
+        position: relative;
+        background: rgba(0,0,0,0.6);
+        backdrop-filter: blur(10px);
+        padding: 30px;
+        border-radius: 25px;
         width: 90%;
-        max-width: 420px;
-        box-shadow: 0 0 20px rgba(0,0,0,0.4);
+        max-width: 450px;
         text-align: center;
+        box-shadow: 0 0 40px rgba(0,0,0,0.5);
+        z-index: 1;
+    }
+
+    h2 {
+        font-size: 28px;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
     }
 
     input {
         width: 100%;
-        padding: 12px;
+        padding: 14px;
         border: none;
-        border-radius: 10px;
-        font-size: 16px;
+        border-radius: 15px;
         margin-top: 10px;
-        background: #444;
+        font-size: 16px;
+        background: rgba(255,255,255,0.1);
         color: #fff;
+        outline: none;
+        transition: all 0.3s ease;
+    }
+
+    input:focus {
+        background: rgba(255,255,255,0.2);
+        box-shadow: 0 0 10px #00ffcc;
     }
 
     button {
         width: 100%;
-        padding: 12px;
-        margin-top: 15px;
+        padding: 14px;
+        margin-top: 18px;
         border: none;
-        border-radius: 10px;
-        background: #00e676;
+        border-radius: 15px;
+        background: linear-gradient(90deg, #00ffcc, #00aaff);
         color: #000;
         font-size: 18px;
-        cursor: pointer;
         font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 0 15px rgba(0,255,204,0.5);
+    }
+
+    button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 25px rgba(0,255,204,0.8);
     }
 
     #result {
-        margin-top: 20px;
-        background: #111;
-        padding: 10px;
-        border-radius: 10px;
+        margin-top: 25px;
+        padding: 15px;
+        background: rgba(0,0,0,0.5);
+        border-radius: 15px;
+        font-size: 16px;
+        word-wrap: break-word;
         display: none;
-        word-break: break-all;
+        box-shadow: 0 0 15px rgba(255,255,255,0.1);
     }
 
-    a { color: #00e676; }
+    a {
+        color: #00ffcc;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
 </style>
 </head>
 
 <body>
-
-<div class="box" id="mainBox">
+<div class="box">
     <h2>کوتاه‌کننده لینک ✂️</h2>
 
-    <input type="text" id="inputUrl" placeholder="لینکت رو وارد کن...">
+    <input type="text" id="inputUrl" placeholder="لینکت رو اینجا وارد کن...">
+
     <button onclick="shorten()">کوتاه کن</button>
 
     <div id="result"></div>
 </div>
 
 <script>
-// چک ریدایرکت مثل b2n.ir → مسیر مثل: site.com/abcd
-window.onload = () => {
-    let path = location.pathname.replace("/", "").trim();
-
-    // اگر صفحه اصلی بود (بدون مسیر) → فرم نمایش داده شود
-    if (path === "" || path === "index.html") return;
-
-    // اگر مسیر وجود دارد → چک لینک ذخیره شده
-    let url = localStorage.getItem(path);
-
-    if (url) {
-        window.location.href = url;
-    } else {
-        document.body.innerHTML =
-            "<h2 style='color:white;text-align:center;margin-top:50px'>لینک معتبر نیست!</h2>";
-    }
-};
-
-// عملیات کوتاه‌سازی لینک
 function shorten() {
     let url = document.getElementById("inputUrl").value.trim();
 
     if (url === "") {
-        alert("علیرضا اول لینک بده 😎🔥");
+        alert("اول لینک بده علیرضا 😎");
         return;
     }
 
@@ -108,18 +139,16 @@ function shorten() {
         url = "https://" + url;
     }
 
-    // کد خیلی کوتاه مثل b2n
-    let code = Math.random().toString(36).substring(2, 6);
+    // کد کوتاه 5 حرفی خفن
+    let code = Math.random().toString(36).substring(2, 7);
+    let shortUrl = location.origin + "/s/" + code;
 
-    // ذخیره لینک
-    localStorage.setItem(code, url);
-
-    // لینک نهایی کاملاً مثل b2n
-    let shortUrl = location.origin + "/" + code;
-
-    let result = document.getElementById("result");
-    result.style.display = "block";
-    result.innerHTML = `لینک کوتاه‌شده:<br><a href="${shortUrl}" target="_blank">${shortUrl}</a>`;
+    let resultBox = document.getElementById("result");
+    resultBox.style.display = "block";
+    resultBox.innerHTML = `
+        لینک کوتاه‌شده:<br>
+        <a href="${url}" target="_blank">${shortUrl}</a>
+    `;
 }
 </script>
 
