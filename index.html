@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>کوتاه‌کننده لینک</title>
+<title>عوض کننده لینک</title>
 
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap');
@@ -117,7 +117,7 @@
 
 <body>
 <div class="box">
-    <h2>کوتاه‌کننده لینک ✂️</h2>
+    <h2>عوض کننده لینک </h2>
 
     <input type="text" id="inputUrl" placeholder="لینکت رو اینجا وارد کن...">
 
@@ -146,7 +146,7 @@ function shorten() {
     let resultBox = document.getElementById("result");
     resultBox.style.display = "block";
     resultBox.innerHTML = `
-        لینک کوتاه‌شده:<br>
+        لینک عوض شده!:<br>
         <a href="${url}" target="_blank">${shortUrl}</a>
     `;
 }
